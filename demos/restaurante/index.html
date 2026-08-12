@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sistema de Restaurante | DEVEX Demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}:root{--bg:#06101c;--panel:#0b1a2c;--line:rgba(96,160,255,.18);--text:#f6f9fd;--muted:#96aac1;--a:#ffb347}
+body{margin:0;font-family:Inter,system-ui;background:radial-gradient(circle at 82% 0%,color-mix(in srgb,var(--a) 18%,transparent),transparent 32%),var(--bg);color:var(--text)}
+.wrap{width:min(1100px,calc(100% - 26px));margin:auto;padding:28px 0 70px}
+.top{display:flex;justify-content:space-between;gap:20px;align-items:center}.logo{font-weight:800;font-size:1.1rem}.logo span{color:var(--a)}a{color:#65ddff}
+.hero{padding:42px 0 22px}.hero small{color:var(--a);font-weight:800;letter-spacing:.14em}h1{font-size:clamp(2.4rem,7vw,4.8rem);letter-spacing:-.05em;margin:9px 0 10px}p{color:var(--muted);line-height:1.7}
+.app{border:1px solid var(--line);border-radius:22px;background:rgba(10,25,44,.92);box-shadow:0 25px 70px rgba(0,0,0,.35);overflow:hidden}
+.app-head{padding:18px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}.badge{font-size:.68rem;color:var(--a);padding:7px 9px;border-radius:8px;border:1px solid color-mix(in srgb,var(--a) 28%,transparent);background:color-mix(in srgb,var(--a) 8%,transparent)}
+.body{padding:22px}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}.metric{padding:18px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.025)}.metric small{color:var(--muted)}.metric strong{display:block;font-size:1.45rem;margin-top:7px}
+.controls{display:grid;grid-template-columns:1fr 1fr auto;gap:10px;margin:18px 0}input,select,button{font:inherit;padding:12px;border-radius:10px}input,select{width:100%;background:#071522;border:1px solid var(--line);color:white}button{border:0;background:var(--a);color:#03111c;font-weight:800;cursor:pointer}
+table{width:100%;border-collapse:collapse}th,td{padding:13px;text-align:left;border-bottom:1px solid var(--line);font-size:.88rem}th{font-size:.7rem;letter-spacing:.1em;color:#8fa7c0}
+.note{font-size:.8rem;color:#7f94aa;margin-top:18px}
+@media(max-width:700px){.metrics,.controls{grid-template-columns:1fr}table{display:block;overflow-x:auto}.top{align-items:flex-start}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><div class="logo">DEV<span>EX</span> · DEMO LAB</div><a href="../../">← Volver al sitio</a></div>
+<section class="hero"><small>DEMO INTERACTIVA</small><h1>Sistema de Restaurante</h1><p>Administra mesas, pedidos y estados de cocina en una interfaz pensada para operación rápida.</p></section>
+<div class="app">
+  <div class="app-head"><strong>Sistema de Restaurante</strong><span class="badge">LIVE DEMO</span></div>
+  <div class="body">
+    <div class="metrics">
+      <div class="metric"><small>Registros</small><strong id="metric1">3</strong></div>
+      <div class="metric"><small>Estado</small><strong>Activo</strong></div>
+      <div class="metric"><small>Interacción</small><strong>100%</strong></div>
+    </div>
+    <div class="controls"><input id="mesa" placeholder="Mesa, ej. 8"><select id="pedido"><option>Pizza artesanal</option><option>Hamburguesa</option><option>Pasta</option><option>Ensalada</option></select><button id="add">Crear pedido</button></div>
+    <table><thead><tr><th>MESA</th><th>PEDIDO</th><th>ESTADO</th></tr></thead><tbody id="rows"><tr><td>4</td><td>Pizza artesanal</td><td>Preparando</td></tr><tr><td>7</td><td>Pasta</td><td>Listo</td></tr><tr><td>2</td><td>Hamburguesa</td><td>Entregado</td></tr></tbody></table>
+  </div>
+</div>
+<p class="note">Demo educativa ejecutada completamente en el navegador con datos de ejemplo.</p>
+</div>
+<script>let c=3;document.getElementById('add').onclick=()=>{const m=document.getElementById('mesa').value.trim()||'Sin mesa';const p=document.getElementById('pedido').value;const tr=document.createElement('tr');tr.innerHTML=`<td>${m}</td><td>${p}</td><td>Nuevo</td>`;document.getElementById('rows').prepend(tr);document.getElementById('metric1').textContent=++c;document.getElementById('mesa').value=''}</script>
+</body></html>

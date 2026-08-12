@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="DEVEX - Asesoría en desarrollo de proyectos web universitarios en Guayaquil, Ecuador.">
+  <meta name="theme-color" content="#050d18">
+  <title>DEVEX | Asesoría en Desarrollo Web Universitario</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient ambient-a"></div>
+  <div class="ambient ambient-b"></div>
+
+  <header class="header">
+    <a href="#inicio" class="brand">
+      <strong>DEV<span>EX</span></strong>
+      <small>EXPERTOS EN DESARROLLO</small>
+    </a>
+
+    <button id="menuBtn" class="menu-btn" aria-label="Abrir menú">☰</button>
+
+    <nav id="nav">
+      <a href="#inicio">Inicio</a>
+      <a href="#servicios">Servicios</a>
+      <a href="#demos">Demos</a>
+      <a href="#tecnologias">Tecnologías</a>
+      <a href="#proceso">Proceso</a>
+      <a href="#contacto" class="cta-small">Contáctanos</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="hero-copy">
+        <span class="eyebrow">ASESORÍA Y DESARROLLO WEB PARA ESTUDIANTES UNIVERSITARIOS</span>
+        <h1>Convierte tu idea en un <em>proyecto web excepcional</em></h1>
+        <p>
+          Te acompañamos en todas las etapas de tu proyecto con soluciones modernas,
+          funcionales y de alta calidad. Desde la idea inicial hasta la presentación final.
+        </p>
+
+        <div class="micro-services">
+          <span>⌁ Planificación</span>
+          <span>&lt;/&gt; Desarrollo</span>
+          <span>▦ Bases de datos</span>
+          <span>▤ Documentación</span>
+        </div>
+
+        <div class="actions">
+          <a class="btn primary" href="#demos">Ver ejemplos <b>→</b></a>
+          <a class="btn secondary" href="#contacto">Contáctanos</a>
+        </div>
+
+        <div class="location-pill">⌖ Guayaquil, Ecuador</div>
+      </div>
+
+      <div class="hero-media">
+        <img src="assets/developer-workstation.jpg" alt="Desarrollador trabajando frente a una computadora con código">
+        <div class="media-glow"></div>
+        <span class="float-chip chip-1">&lt;/&gt;</span>
+        <span class="float-chip chip-2">TS</span>
+        <span class="float-chip chip-3">JS</span>
+        <span class="float-chip chip-4">Node</span>
+      </div>
+    </section>
+
+    <section class="section demos-section" id="demos">
+      <div class="heading centered demos-heading">
+        <span class="eyebrow">DEMO LAB</span>
+        <h2>Proyectos que puedes explorar de verdad</h2>
+        <p>Hicimos las demos más grandes, visuales e interactivas para que puedas comprobar distintos tipos de sistemas antes de pedir asesoría.</p>
+      </div>
+
+      <div class="demo-gallery">
+        <article class="demo-card demo-large">
+          <div class="preview sales">
+            <div class="fake-ui">
+              <aside></aside>
+              <section><i></i><i></i><i></i><div class="chart"></div></section>
+            </div>
+            <span class="preview-label">Dashboard de ventas</span>
+          </div>
+          <div class="demo-body">
+            <small>VENTAS · ADMINISTRACIÓN</small>
+            <h3>Sistema de Ventas</h3>
+            <p>Registro de clientes, productos y ventas con una interfaz tipo dashboard.</p>
+            <div class="tags"><i>HTML</i><i>CSS</i><i>JavaScript</i></div>
+            <a class="demo-button" href="demos/ventas/">Explorar demo <b>→</b></a>
+          </div>
+        </article>
+
+        <article class="demo-card demo-large">
+          <div class="preview inventory">
+            <div class="stock-metric"><strong>128</strong><small>Productos</small></div>
+            <div class="stock-metric"><strong>19</strong><small>Stock bajo</small></div>
+            <div class="stock-metric"><strong>42</strong><small>Movimientos</small></div>
+            <span class="preview-label">Control de existencias</span>
+          </div>
+          <div class="demo-body">
+            <small>INVENTARIO · LOGÍSTICA</small>
+            <h3>Control de Inventario</h3>
+            <p>Productos, existencias, movimientos y alertas de stock para negocios.</p>
+            <div class="tags"><i>JavaScript</i><i>Responsive</i><i>CRUD</i></div>
+            <a class="demo-button" href="demos/inventario/">Explorar demo <b>→</b></a>
+          </div>
+        </article>
+
+        <article class="demo-card demo-large">
+          <div class="preview restaurant-preview">
+            <div class="restaurant-screen">
+              <div><b>M04</b><span>Preparando</span></div>
+              <div><b>M07</b><span>Listo</span></div>
+              <div><b>M02</b><span>Entregado</span></div>
+            </div>
+            <span class="preview-label">Pedidos en cocina</span>
+          </div>
+          <div class="demo-body">
+            <small>RESTAURANTE · PEDIDOS</small>
+            <h3>Sistema de Restaurante</h3>
+            <p>Mesas, pedidos y estados de cocina para un flujo operativo muy visual.</p>
+            <div class="tags"><i>Pedidos</i><i>Estados</i><i>Dashboard</i></div>
+            <a class="demo-button" href="demos/restaurante/">Explorar demo <b>→</b></a>
+          </div>
+        </article>
+
+        <article class="demo-card demo-large">
+          <div class="preview clinic-preview">
+            <div class="clinic-calendar">
+              <b>Agenda</b>
+              <span>09:00 · Ana Molina</span>
+              <span>10:30 · Carlos Vega</span>
+              <span>12:00 · María López</span>
+            </div>
+            <span class="preview-label">Agenda de pacientes</span>
+          </div>
+          <div class="demo-body">
+            <small>SALUD · CITAS</small>
+            <h3>Agenda Médica</h3>
+            <p>Pacientes, especialidades y citas con estados de confirmación.</p>
+            <div class="tags"><i>Agenda</i><i>Pacientes</i><i>Formularios</i></div>
+            <a class="demo-button" href="demos/clinica/">Explorar demo <b>→</b></a>
+          </div>
+        </article>
+
+        <article class="demo-card demo-large">
+          <div class="preview booking-preview">
+            <div class="booking-cards">
+              <i>101<br><small>Disponible</small></i>
+              <i>204<br><small>Reservada</small></i>
+              <i>301<br><small>Disponible</small></i>
+            </div>
+            <span class="preview-label">Disponibilidad y reservas</span>
+          </div>
+          <div class="demo-body">
+            <small>RESERVAS · SERVICIOS</small>
+            <h3>Sistema de Reservas</h3>
+            <p>Reservas de habitaciones, espacios o servicios con confirmación inmediata.</p>
+            <div class="tags"><i>Reservas</i><i>Disponibilidad</i><i>UI</i></div>
+            <a class="demo-button" href="demos/reservas/">Explorar demo <b>→</b></a>
+          </div>
+        </article>
+
+        <article class="demo-card demo-large">
+          <div class="preview dashboard-preview">
+            <div class="dashboard-bars"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="dashboard-kpis"><b>+18%</b><b>2.3K</b><b>94%</b></div>
+            <span class="preview-label">Indicadores y analítica</span>
+          </div>
+          <div class="demo-body">
+            <small>ANALÍTICA · REPORTES</small>
+            <h3>Dashboard Empresarial</h3>
+            <p>Indicadores, metas y tendencias para proyectos de administración o analítica.</p>
+            <div class="tags"><i>KPIs</i><i>Charts</i><i>Analytics</i></div>
+            <a class="demo-button" href="demos/dashboard/">Explorar demo <b>→</b></a>
+          </div>
+        </article>
+
+        <article class="demo-card demo-wide">
+          <div class="preview academic">
+            <div class="student-avatar">A</div>
+            <div class="student-lines"><i></i><i></i><i></i></div>
+            <div class="grade-pill">9.4</div>
+            <span class="preview-label">Gestión de estudiantes</span>
+          </div>
+          <div class="demo-body">
+            <small>EDUCACIÓN · GESTIÓN</small>
+            <h3>Gestión Académica</h3>
+            <p>Estudiantes, notas y estados académicos. Ideal como base para sistemas universitarios más completos.</p>
+            <div class="tags"><i>Estudiantes</i><i>Notas</i><i>CRUD</i></div>
+            <a class="demo-button" href="demos/academico/">Explorar demo <b>→</b></a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="showcase section">
+      <div class="showcase-image">
+        <img src="assets/team-coding.jpg" alt="Equipo de personas colaborando frente a computadoras">
+      </div>
+      <div class="showcase-copy">
+        <span class="eyebrow">¿POR QUÉ DEVEX?</span>
+        <h2>Acompañamiento técnico, no solo código.</h2>
+        <p>
+          Trabajamos contigo para que entiendas la solución, puedas explicarla y tengas una base
+          sólida para continuar desarrollándola.
+        </p>
+
+        <div class="benefit-grid">
+          <article><b>✦</b><div><h3>Asesoría personalizada</h3><p>Adaptamos el proceso a tu proyecto y nivel técnico.</p></div></article>
+          <article><b>⌁</b><div><h3>Código de calidad</h3><p>Priorizamos estructura, claridad y buenas prácticas.</p></div></article>
+          <article><b>◷</b><div><h3>Entrega a tiempo</h3><p>Organizamos el trabajo para cumplir tus fechas.</p></div></article>
+          <article><b>◎</b><div><h3>Aprendizaje real</h3><p>Te explicamos cómo funciona lo que estás construyendo.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="servicios">
+      <div class="heading">
+        <span class="eyebrow">SERVICIOS</span>
+        <h2>Te acompañamos en cada etapa</h2>
+        <p>Desde la idea hasta la entrega, con apoyo técnico práctico y una estructura clara de trabajo.</p>
+      </div>
+
+      <div class="grid services">
+        <article><b>01</b><h3>Planificación</h3><p>Requerimientos, alcance, arquitectura, diagramas y organización del proyecto.</p></article>
+        <article><b>02</b><h3>Frontend</h3><p>Interfaces modernas, responsive, formularios, dashboards y componentes.</p></article>
+        <article><b>03</b><h3>Backend</h3><p>APIs, autenticación, lógica de negocio, validaciones e integraciones.</p></article>
+        <article><b>04</b><h3>Bases de datos</h3><p>Modelado, relaciones, consultas, diseño y optimización.</p></article>
+        <article><b>05</b><h3>Depuración</h3><p>Identificación de errores, revisión de código, pruebas y mejoras.</p></article>
+        <article><b>06</b><h3>Documentación</h3><p>Diagramas, documentación técnica y apoyo para la presentación.</p></article>
+      </div>
+    </section>
+
+    <section class="section" id="tecnologias">
+      <div class="heading centered">
+        <span class="eyebrow">TECNOLOGÍAS</span>
+        <h2>Herramientas que utilizamos</h2>
+      </div>
+
+      <div class="tech-wall">
+        <div class="tech-icon"><b>Node</b><span>Node.js</span></div>
+        <div class="tech-icon html"><b>5</b><span>HTML5</span></div>
+        <div class="tech-icon css"><b>3</b><span>CSS3</span></div>
+        <div class="tech-icon js"><b>JS</b><span>JavaScript</span></div>
+        <div class="tech-icon ts"><b>TS</b><span>TypeScript</span></div>
+        <div class="tech-icon mysql"><b>SQL</b><span>MySQL</span></div>
+        <div class="tech-icon"><b>Git</b><span>GitHub</span></div>
+        <div class="tech-icon"><b>TW</b><span>Tailwind</span></div>
+        <div class="tech-icon"><b>DK</b><span>Docker</span></div>
+      </div>
+    </section>
+
+    <section class="section" id="proceso">
+      <div class="heading">
+        <span class="eyebrow">PROCESO</span>
+        <h2>Cómo trabajamos contigo</h2>
+      </div>
+
+      <div class="process">
+        <article><b>01</b><h3>Entendemos el proyecto</h3><p>Revisamos requisitos, tecnologías solicitadas y fecha de entrega.</p></article>
+        <article><b>02</b><h3>Definimos un plan</h3><p>Dividimos el proyecto en etapas claras y priorizamos lo esencial.</p></article>
+        <article><b>03</b><h3>Construimos contigo</h3><p>Te guiamos durante implementación, pruebas y correcciones.</p></article>
+        <article><b>04</b><h3>Preparamos la entrega</h3><p>Revisamos funcionamiento, presentación y documentación.</p></article>
+      </div>
+    </section>
+
+    <section class="contact" id="contacto">
+      <div>
+        <span class="eyebrow">¿LISTO PARA COMENZAR?</span>
+        <h2>Tu proyecto puede destacar.</h2>
+        <p>Cuéntanos qué necesitas, qué tecnologías te solicitaron y cuándo debes entregar.</p>
+      </div>
+
+      <div class="contact-box">
+        <a href="mailto:expertosendesarrolloec@outlook.com">
+          <small>CORREO</small>
+          <strong>expertosendesarrolloec@outlook.com</strong>
+        </a>
+        <a href="https://wa.me/593994268956" target="_blank" rel="noopener">
+          <small>WHATSAPP</small>
+          <strong>099 426 8956</strong>
+        </a>
+        <span>⌖ Guayaquil, Ecuador</span>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <strong>DEV<span>EX</span></strong>
+    <p>Asesoría y acompañamiento en desarrollo de proyectos web universitarios.</p>
+    <p>© <span id="year"></span> DEVEX</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
