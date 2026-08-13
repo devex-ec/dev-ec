@@ -24,3 +24,21 @@
 .dashboard-kpis{display:grid;gap:10px}.dashboard-kpis b{display:grid;place-items:center;border-radius:14px;background:rgba(167,139,250,.08);border:1px solid rgba(167,139,250,.15);color:#c4b5fd;font-size:1.15rem}
 @media(max-width:850px){.demo-gallery{grid-template-columns:1fr}.demo-card.demo-wide{grid-column:auto;display:block}.demo-card.demo-wide .preview{height:310px;min-height:0;border-right:0;border-bottom:1px solid var(--line)}}
 @media(max-width:560px){.demo-card.demo-large .preview,.demo-card.demo-wide .preview{height:250px;padding:18px}.restaurant-screen,.booking-cards{width:100%}.restaurant-screen div{min-height:90px;padding:12px}.dashboard-preview{grid-template-columns:1fr}.dashboard-kpis{display:none}}
+
+/* DEVEX v5 — expanded technology wall */
+.tech-wall{grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:12px}
+.tech-icon{min-height:118px;padding:14px 8px;text-align:center}
+.tech-icon span{line-height:1.25}
+.tech-icon.mongo b{color:#55e6ad}
+.tech-icon.vite b{color:#b58cff}
+.tech-icon.vue b{color:#55d8a5}
+.tech-icon.react b{color:#64d9ff;font-size:1.55rem}
+.tech-icon.angular b{color:#ff5b70}
+.tech-icon.php b{color:#9c9ee8}
+.tech-icon.android b{color:#7bdc68}
+.tech-icon.mobile b{color:#4fc7ff}
+.tech-icon.electron b{color:#77e4e8}
+.tech-icon.arduino b{color:#52d8d5}
+.tech-icon.raspberry b{color:#ef5a79}
+.tech-icon.gps b{color:#4fb2ff}
+@media(max-width:650px){.tech-wall{grid-template-columns:repeat(2,minmax(0,1fr))}}

@@ -1,44 +1,26 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1020">
 <title>Dashboard Empresarial | DEVEX Demo</title>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}:root{--bg:#06101c;--panel:#0b1a2c;--line:rgba(96,160,255,.18);--text:#f6f9fd;--muted:#96aac1;--a:#a78bfa}
-body{margin:0;font-family:Inter,system-ui;background:radial-gradient(circle at 82% 0%,color-mix(in srgb,var(--a) 18%,transparent),transparent 32%),var(--bg);color:var(--text)}
-.wrap{width:min(1100px,calc(100% - 26px));margin:auto;padding:28px 0 70px}
-.top{display:flex;justify-content:space-between;gap:20px;align-items:center}.logo{font-weight:800;font-size:1.1rem}.logo span{color:var(--a)}a{color:#65ddff}
-.hero{padding:42px 0 22px}.hero small{color:var(--a);font-weight:800;letter-spacing:.14em}h1{font-size:clamp(2.4rem,7vw,4.8rem);letter-spacing:-.05em;margin:9px 0 10px}p{color:var(--muted);line-height:1.7}
-.app{border:1px solid var(--line);border-radius:22px;background:rgba(10,25,44,.92);box-shadow:0 25px 70px rgba(0,0,0,.35);overflow:hidden}
-.app-head{padding:18px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}.badge{font-size:.68rem;color:var(--a);padding:7px 9px;border-radius:8px;border:1px solid color-mix(in srgb,var(--a) 28%,transparent);background:color-mix(in srgb,var(--a) 8%,transparent)}
-.body{padding:22px}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}.metric{padding:18px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.025)}.metric small{color:var(--muted)}.metric strong{display:block;font-size:1.45rem;margin-top:7px}
-.controls{display:grid;grid-template-columns:1fr 1fr auto;gap:10px;margin:18px 0}input,select,button{font:inherit;padding:12px;border-radius:10px}input,select{width:100%;background:#071522;border:1px solid var(--line);color:white}button{border:0;background:var(--a);color:#03111c;font-weight:800;cursor:pointer}
-table{width:100%;border-collapse:collapse}th,td{padding:13px;text-align:left;border-bottom:1px solid var(--line);font-size:.88rem}th{font-size:.7rem;letter-spacing:.1em;color:#8fa7c0}
-.note{font-size:.8rem;color:#7f94aa;margin-top:18px}
-@media(max-width:700px){.metrics,.controls{grid-template-columns:1fr}table{display:block;overflow-x:auto}.top{align-items:flex-start}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,system-ui,sans-serif}
+a{color:inherit}button,input,select{font:inherit}.devex{position:fixed;z-index:50;right:18px;bottom:18px;display:flex;gap:9px;align-items:center;padding:10px 13px;border-radius:999px;text-decoration:none;font-size:12px;font-weight:800;box-shadow:0 12px 35px #0003;backdrop-filter:blur(14px)}.devex b span{color:#27c9ff}
+
+:root{--bg:#0a0b12;--panel:#12141f;--line:#242839;--violet:#8b5cf6;--cyan:#22d3ee;--text:#f5f7fb;--muted:#858da2}
+body{background:radial-gradient(circle at 75% 0,#271449 0,transparent 30%),var(--bg);color:var(--text)}.devex{background:#151722e8;border:1px solid #303449}.shell{display:grid;grid-template-columns:80px 1fr;min-height:100vh}.rail{border-right:1px solid var(--line);display:flex;flex-direction:column;align-items:center;padding:20px 0;gap:22px;background:#0c0e16}.rail b{font-size:17px}.rail b span{color:var(--cyan)}.rail i{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:#141724;color:#7f879b;font-style:normal}.rail i.active{background:linear-gradient(135deg,#6d3bea,#168bd8);color:white}.main{padding:28px 34px}.top{display:flex;justify-content:space-between}.top h1{margin:0;font-size:29px}.top p{color:var(--muted)}.period{background:#151824;border:1px solid var(--line);padding:10px 13px;border-radius:10px;color:#b8bfd0}.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin:24px 0}.kpi,.panel{background:linear-gradient(180deg,#141722,#10121b);border:1px solid var(--line);border-radius:15px}.kpi{padding:17px}.kpi small{color:var(--muted)}.kpi strong{display:block;font-size:24px;margin:8px 0}.delta{color:#52e0ad;font-size:11px}.grid{display:grid;grid-template-columns:1.4fr .6fr;gap:14px}.panel{padding:20px}.panel h3{margin-top:0}.chart{height:260px;position:relative;overflow:hidden;background:repeating-linear-gradient(0deg,transparent 0 51px,#222635 52px)}.chart svg{position:absolute;inset:0;width:100%;height:100%}.donut{width:170px;height:170px;border-radius:50%;margin:25px auto;background:conic-gradient(var(--violet) 0 48%,var(--cyan) 48% 76%,#31364a 76%);display:grid;place-items:center}.donut:after{content:"76%";width:105px;height:105px;border-radius:50%;background:#12141f;display:grid;place-items:center;font-size:23px;font-weight:800}.legend{display:flex;justify-content:center;gap:15px;color:var(--muted);font-size:11px}.bottom{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}.activity{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line);color:#c8ccda}.activity span{color:var(--muted);font-size:12px}.refresh{border:0;background:linear-gradient(135deg,var(--violet),#3c7bf5);color:white;padding:10px 13px;border-radius:9px;cursor:pointer}
+@media(max-width:850px){.shell{grid-template-columns:1fr}.rail{display:none}.kpis{grid-template-columns:1fr 1fr}.grid,.bottom{grid-template-columns:1fr}}@media(max-width:520px){.main{padding:20px}.kpis{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<div class="wrap">
-<div class="top"><div class="logo">DEV<span>EX</span> · DEMO LAB</div><a href="../../">← Volver al sitio</a></div>
-<section class="hero"><small>DEMO INTERACTIVA</small><h1>Dashboard Empresarial</h1><p>Una demo visual de indicadores, metas y actividad para proyectos de administración o analítica.</p></section>
-<div class="app">
-  <div class="app-head"><strong>Dashboard Empresarial</strong><span class="badge">LIVE DEMO</span></div>
-  <div class="body">
-    <div class="metrics">
-      <div class="metric"><small>Registros</small><strong id="metric1">3</strong></div>
-      <div class="metric"><small>Estado</small><strong>Activo</strong></div>
-      <div class="metric"><small>Interacción</small><strong>100%</strong></div>
-    </div>
-    <div class="controls"><input id="concepto" placeholder="Indicador, ej. Ventas"><input id="valor" type="number" placeholder="Valor"><button id="add">Agregar indicador</button></div>
-    <table><thead><tr><th>INDICADOR</th><th>VALOR</th><th>TENDENCIA</th></tr></thead><tbody id="rows"><tr><td>Ventas</td><td>12,480</td><td>▲ 8.4%</td></tr><tr><td>Usuarios</td><td>2,304</td><td>▲ 12.1%</td></tr><tr><td>Conversión</td><td>6.8%</td><td>▲ 1.3%</td></tr></tbody></table>
-  </div>
-</div>
-<p class="note">Demo educativa ejecutada completamente en el navegador con datos de ejemplo.</p>
-</div>
-<script>let c=3;document.getElementById('add').onclick=()=>{const n=document.getElementById('concepto').value.trim();const v=document.getElementById('valor').value;if(!n||!v)return;const tr=document.createElement('tr');tr.innerHTML=`<td>${n}</td><td>${Number(v).toLocaleString()}</td><td>▲ Nuevo</td>`;document.getElementById('rows').prepend(tr);document.getElementById('metric1').textContent=++c;document.getElementById('concepto').value='';document.getElementById('valor').value=''}</script>
+
+<div class="shell"><aside class="rail"><b>D<span>X</span></b><i class="active">▦</i><i>⌁</i><i>◎</i><i>▤</i><i>⚙</i></aside><main class="main"><header class="top"><div><h1>Executive Analytics</h1><p>Visión general del negocio</p></div><button class="refresh" id="refresh">Actualizar datos</button></header><section class="kpis"><article class="kpi"><small>Ingresos</small><strong id="revenue">$84.2K</strong><span class="delta">▲ 18.2%</span></article><article class="kpi"><small>Usuarios activos</small><strong>2,304</strong><span class="delta">▲ 12.1%</span></article><article class="kpi"><small>Conversión</small><strong>6.8%</strong><span class="delta">▲ 1.3%</span></article><article class="kpi"><small>Retención</small><strong>94%</strong><span class="delta">▲ 3.4%</span></article></section><section class="grid"><article class="panel"><h3>Rendimiento</h3><div class="chart"><svg viewBox="0 0 700 260" preserveAspectRatio="none"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#8b5cf6" stop-opacity=".45"/><stop offset="1" stop-color="#8b5cf6" stop-opacity="0"/></linearGradient></defs><path d="M0 220 C80 210 90 170 150 178 S240 95 300 125 S390 70 455 95 S560 30 700 45 L700 260 L0 260Z" fill="url(#g)"/><path d="M0 220 C80 210 90 170 150 178 S240 95 300 125 S390 70 455 95 S560 30 700 45" fill="none" stroke="#9b6cff" stroke-width="4"/></svg></div></article><article class="panel"><h3>Objetivo mensual</h3><div class="donut"></div><div class="legend"><span>● Completado</span><span>● Pendiente</span></div></article></section><section class="bottom"><article class="panel"><h3>Actividad reciente</h3><div class="activity">Nueva suscripción <span>Hace 4 min</span></div><div class="activity">Reporte generado <span>Hace 18 min</span></div><div class="activity">Meta actualizada <span>Hace 1 h</span></div></article><article class="panel"><h3>Canales principales</h3><div class="activity">Búsqueda orgánica <span>42%</span></div><div class="activity">Redes sociales <span>31%</span></div><div class="activity">Referidos <span>18%</span></div></article></section></main></div>
+<a class="devex" href="../../"><b>DEV<span>EX</span></b><span>← Volver</span></a>
+<script>document.getElementById('refresh').onclick=()=>{document.getElementById('revenue').textContent='$86.7K';document.getElementById('refresh').textContent='Actualizado ✓'}</script>
 </body></html>

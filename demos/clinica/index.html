@@ -1,44 +1,26 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1020">
 <title>Agenda Médica | DEVEX Demo</title>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}:root{--bg:#06101c;--panel:#0b1a2c;--line:rgba(96,160,255,.18);--text:#f6f9fd;--muted:#96aac1;--a:#54e0b5}
-body{margin:0;font-family:Inter,system-ui;background:radial-gradient(circle at 82% 0%,color-mix(in srgb,var(--a) 18%,transparent),transparent 32%),var(--bg);color:var(--text)}
-.wrap{width:min(1100px,calc(100% - 26px));margin:auto;padding:28px 0 70px}
-.top{display:flex;justify-content:space-between;gap:20px;align-items:center}.logo{font-weight:800;font-size:1.1rem}.logo span{color:var(--a)}a{color:#65ddff}
-.hero{padding:42px 0 22px}.hero small{color:var(--a);font-weight:800;letter-spacing:.14em}h1{font-size:clamp(2.4rem,7vw,4.8rem);letter-spacing:-.05em;margin:9px 0 10px}p{color:var(--muted);line-height:1.7}
-.app{border:1px solid var(--line);border-radius:22px;background:rgba(10,25,44,.92);box-shadow:0 25px 70px rgba(0,0,0,.35);overflow:hidden}
-.app-head{padding:18px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}.badge{font-size:.68rem;color:var(--a);padding:7px 9px;border-radius:8px;border:1px solid color-mix(in srgb,var(--a) 28%,transparent);background:color-mix(in srgb,var(--a) 8%,transparent)}
-.body{padding:22px}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}.metric{padding:18px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.025)}.metric small{color:var(--muted)}.metric strong{display:block;font-size:1.45rem;margin-top:7px}
-.controls{display:grid;grid-template-columns:1fr 1fr auto;gap:10px;margin:18px 0}input,select,button{font:inherit;padding:12px;border-radius:10px}input,select{width:100%;background:#071522;border:1px solid var(--line);color:white}button{border:0;background:var(--a);color:#03111c;font-weight:800;cursor:pointer}
-table{width:100%;border-collapse:collapse}th,td{padding:13px;text-align:left;border-bottom:1px solid var(--line);font-size:.88rem}th{font-size:.7rem;letter-spacing:.1em;color:#8fa7c0}
-.note{font-size:.8rem;color:#7f94aa;margin-top:18px}
-@media(max-width:700px){.metrics,.controls{grid-template-columns:1fr}table{display:block;overflow-x:auto}.top{align-items:flex-start}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,system-ui,sans-serif}
+a{color:inherit}button,input,select{font:inherit}.devex{position:fixed;z-index:50;right:18px;bottom:18px;display:flex;gap:9px;align-items:center;padding:10px 13px;border-radius:999px;text-decoration:none;font-size:12px;font-weight:800;box-shadow:0 12px 35px #0003;backdrop-filter:blur(14px)}.devex b span{color:#27c9ff}
+
+:root{--teal:#16a6a1;--teal2:#dff7f4;--ink:#23413f;--muted:#718b88;--line:#dcebea;--bg:#f7fbfa}
+body{background:var(--bg);color:var(--ink)}.devex{background:#fffffff0;border:1px solid var(--line);color:#23413f}.header{height:78px;padding:0 max(24px,5vw);display:flex;align-items:center;justify-content:space-between;background:white;border-bottom:1px solid var(--line)}.logo{font-weight:800;font-size:22px}.logo span{color:var(--teal)}.header nav{display:flex;gap:22px;color:var(--muted);font-size:13px}.wrap{width:min(1140px,calc(100% - 30px));margin:32px auto}.welcome{display:flex;justify-content:space-between;align-items:center}.welcome h1{font-size:34px;margin-bottom:5px}.welcome p{color:var(--muted)}.date{padding:12px 15px;border-radius:12px;background:var(--teal2);color:#167a76;font-weight:700}.grid{display:grid;grid-template-columns:1fr 330px;gap:18px;margin-top:22px}.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px}.schedule h2,.patients h2{margin-top:0}.appt{display:grid;grid-template-columns:80px 1fr auto;gap:15px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}.time{color:var(--teal);font-weight:800}.appt p{margin:4px 0;color:var(--muted);font-size:12px}.tag{font-size:11px;padding:7px 9px;border-radius:999px;background:#e8f7f5;color:#18827d}.new{width:100%;margin-top:16px;padding:12px;border:0;border-radius:10px;background:var(--teal);color:white;font-weight:800;cursor:pointer}.patient{display:flex;gap:12px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line)}.avatar{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--teal2);color:var(--teal);font-weight:800}.patient small{color:var(--muted)}.health{margin-top:18px;background:linear-gradient(135deg,#0eaaa2,#58c9bd);color:white;border:0}.health p{color:#e8fffc}
+@media(max-width:800px){.grid{grid-template-columns:1fr}.header nav{display:none}.appt{grid-template-columns:65px 1fr}.tag{display:none}}
 </style>
 </head>
 <body>
-<div class="wrap">
-<div class="top"><div class="logo">DEV<span>EX</span> · DEMO LAB</div><a href="../../">← Volver al sitio</a></div>
-<section class="hero"><small>DEMO INTERACTIVA</small><h1>Agenda Médica</h1><p>Ejemplo de agenda para pacientes, citas y especialidades con flujo de registro sencillo.</p></section>
-<div class="app">
-  <div class="app-head"><strong>Agenda Médica</strong><span class="badge">LIVE DEMO</span></div>
-  <div class="body">
-    <div class="metrics">
-      <div class="metric"><small>Registros</small><strong id="metric1">3</strong></div>
-      <div class="metric"><small>Estado</small><strong>Activo</strong></div>
-      <div class="metric"><small>Interacción</small><strong>100%</strong></div>
-    </div>
-    <div class="controls"><input id="paciente" placeholder="Nombre del paciente"><select id="especialidad"><option>Medicina general</option><option>Pediatría</option><option>Cardiología</option><option>Dermatología</option></select><button id="add">Agendar cita</button></div>
-    <table><thead><tr><th>PACIENTE</th><th>ESPECIALIDAD</th><th>ESTADO</th></tr></thead><tbody id="rows"><tr><td>Ana Molina</td><td>Medicina general</td><td>Confirmada</td></tr><tr><td>Carlos Vega</td><td>Cardiología</td><td>Pendiente</td></tr><tr><td>María López</td><td>Pediatría</td><td>Confirmada</td></tr></tbody></table>
-  </div>
-</div>
-<p class="note">Demo educativa ejecutada completamente en el navegador con datos de ejemplo.</p>
-</div>
-<script>let c=3;document.getElementById('add').onclick=()=>{const n=document.getElementById('paciente').value.trim();if(!n)return;const e=document.getElementById('especialidad').value;const tr=document.createElement('tr');tr.innerHTML=`<td>${n}</td><td>${e}</td><td>Pendiente</td>`;document.getElementById('rows').prepend(tr);document.getElementById('metric1').textContent=++c;document.getElementById('paciente').value=''}</script>
+
+<header class="header"><div class="logo">CLARA<span>MED</span></div><nav><span>Agenda</span><span>Pacientes</span><span>Historias clínicas</span><span>Reportes</span></nav></header><main class="wrap"><section class="welcome"><div><h1>Buenos días, Dra. Rivera</h1><p>Estas son las citas programadas para hoy.</p></div><div class="date">12 AGO · 2026</div></section><section class="grid"><article class="card schedule"><h2>Agenda de hoy</h2><div id="appointments"><div class="appt"><div class="time">09:00</div><div><b>Ana Molina</b><p>Consulta general · Primera visita</p></div><span class="tag">Confirmada</span></div><div class="appt"><div class="time">10:30</div><div><b>Carlos Vega</b><p>Control cardiológico · Seguimiento</p></div><span class="tag">Confirmada</span></div><div class="appt"><div class="time">12:00</div><div><b>María López</b><p>Consulta pediátrica · Control</p></div><span class="tag">Confirmada</span></div></div><button class="new" id="newAppointment">+ Agregar cita de demostración</button></article><aside><section class="card patients"><h2>Pacientes recientes</h2><div class="patient"><div class="avatar">AM</div><div><b>Ana Molina</b><br><small>Actualizado hoy</small></div></div><div class="patient"><div class="avatar">CV</div><div><b>Carlos Vega</b><br><small>Actualizado ayer</small></div></div><div class="patient"><div class="avatar">ML</div><div><b>María López</b><br><small>Actualizado hace 2 días</small></div></div></section><section class="card health"><h3>Resumen de jornada</h3><b style="font-size:32px">8 citas</b><p>6 confirmadas · 2 pendientes</p></section></aside></section></main>
+<a class="devex" href="../../"><b>DEV<span>EX</span></b><span>← Volver</span></a>
+<script>document.getElementById('newAppointment').onclick=()=>{const d=document.createElement('div');d.className='appt';d.innerHTML='<div class="time">15:30</div><div><b>Paciente demo</b><p>Consulta general · Nueva cita</p></div><span class="tag">Nueva</span>';document.getElementById('appointments').appendChild(d)}</script>
 </body></html>

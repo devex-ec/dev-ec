@@ -1,44 +1,26 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1020">
 <title>Sistema de Reservas | DEVEX Demo</title>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}:root{--bg:#06101c;--panel:#0b1a2c;--line:rgba(96,160,255,.18);--text:#f6f9fd;--muted:#96aac1;--a:#6fb6ff}
-body{margin:0;font-family:Inter,system-ui;background:radial-gradient(circle at 82% 0%,color-mix(in srgb,var(--a) 18%,transparent),transparent 32%),var(--bg);color:var(--text)}
-.wrap{width:min(1100px,calc(100% - 26px));margin:auto;padding:28px 0 70px}
-.top{display:flex;justify-content:space-between;gap:20px;align-items:center}.logo{font-weight:800;font-size:1.1rem}.logo span{color:var(--a)}a{color:#65ddff}
-.hero{padding:42px 0 22px}.hero small{color:var(--a);font-weight:800;letter-spacing:.14em}h1{font-size:clamp(2.4rem,7vw,4.8rem);letter-spacing:-.05em;margin:9px 0 10px}p{color:var(--muted);line-height:1.7}
-.app{border:1px solid var(--line);border-radius:22px;background:rgba(10,25,44,.92);box-shadow:0 25px 70px rgba(0,0,0,.35);overflow:hidden}
-.app-head{padding:18px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}.badge{font-size:.68rem;color:var(--a);padding:7px 9px;border-radius:8px;border:1px solid color-mix(in srgb,var(--a) 28%,transparent);background:color-mix(in srgb,var(--a) 8%,transparent)}
-.body{padding:22px}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}.metric{padding:18px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.025)}.metric small{color:var(--muted)}.metric strong{display:block;font-size:1.45rem;margin-top:7px}
-.controls{display:grid;grid-template-columns:1fr 1fr auto;gap:10px;margin:18px 0}input,select,button{font:inherit;padding:12px;border-radius:10px}input,select{width:100%;background:#071522;border:1px solid var(--line);color:white}button{border:0;background:var(--a);color:#03111c;font-weight:800;cursor:pointer}
-table{width:100%;border-collapse:collapse}th,td{padding:13px;text-align:left;border-bottom:1px solid var(--line);font-size:.88rem}th{font-size:.7rem;letter-spacing:.1em;color:#8fa7c0}
-.note{font-size:.8rem;color:#7f94aa;margin-top:18px}
-@media(max-width:700px){.metrics,.controls{grid-template-columns:1fr}table{display:block;overflow-x:auto}.top{align-items:flex-start}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Manrope,system-ui,sans-serif}
+a{color:inherit}button,input,select{font:inherit}.devex{position:fixed;z-index:50;right:18px;bottom:18px;display:flex;gap:9px;align-items:center;padding:10px 13px;border-radius:999px;text-decoration:none;font-size:12px;font-weight:800;box-shadow:0 12px 35px #0003;backdrop-filter:blur(14px)}.devex b span{color:#27c9ff}
+
+:root{--gold:#d7b56d;--navy:#0d1a2b;--navy2:#14243a;--cream:#f6f0e5;--muted:#9da9b8;--line:#263a53}
+body{background:linear-gradient(135deg,#091522,#101f32);color:var(--cream)}.devex{background:#102239ed;border:1px solid #314762}.header{padding:25px max(24px,5vw);display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line)}.logo{font-family:Georgia,serif;font-size:24px;letter-spacing:.12em}.logo span{color:var(--gold)}.header nav{display:flex;gap:22px;font-size:12px;color:#c1cad4}.hero{padding:55px max(24px,5vw);text-align:center}.hero small{color:var(--gold);letter-spacing:.2em}.hero h1{font-family:Georgia,serif;font-size:48px;margin:12px 0}.hero p{color:var(--muted)}.search{width:min(960px,calc(100% - 30px));margin:-22px auto 32px;padding:15px;display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:10px;background:#14243a;border:1px solid var(--line);border-radius:16px;box-shadow:0 20px 50px #0004}.search label{font-size:10px;color:var(--gold);letter-spacing:.1em}.search input,.search select{width:100%;margin-top:6px;padding:8px 0;border:0;background:transparent;color:white;outline:none}.search button{border:0;border-radius:10px;padding:0 22px;background:var(--gold);color:#17202a;font-weight:800;cursor:pointer}.rooms{width:min(1100px,calc(100% - 30px));margin:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.room{overflow:hidden;border-radius:18px;background:var(--navy2);border:1px solid var(--line)}.photo{height:190px;position:relative;background:linear-gradient(135deg,#314861,#15273c);display:grid;place-items:center}.photo:before{content:"";width:70%;height:55%;border-radius:8px 8px 2px 2px;background:linear-gradient(#a9b5c2,#667b8e);box-shadow:0 25px 0 -8px #6b5945}.photo span{position:absolute;top:15px;right:15px;background:#0d1a2bd9;padding:7px 9px;border-radius:8px;color:#d9c28d;font-size:11px}.room-body{padding:18px}.room-body h3{font-family:Georgia,serif;font-size:21px;margin:0}.room-body p{color:var(--muted);font-size:13px}.room-foot{display:flex;justify-content:space-between;align-items:center}.price b{font-size:22px;color:var(--gold)}.reserve{border:1px solid #766641;background:transparent;color:var(--gold);padding:9px 12px;border-radius:8px;cursor:pointer}.reserve.done{background:#3c563f;color:#dff1df;border-color:#5c765f}
+@media(max-width:800px){.rooms{grid-template-columns:1fr}.search{grid-template-columns:1fr 1fr}.search button{min-height:48px}.header nav{display:none}}@media(max-width:520px){.search{grid-template-columns:1fr}.hero h1{font-size:38px}}
 </style>
 </head>
 <body>
-<div class="wrap">
-<div class="top"><div class="logo">DEV<span>EX</span> · DEMO LAB</div><a href="../../">← Volver al sitio</a></div>
-<section class="hero"><small>DEMO INTERACTIVA</small><h1>Sistema de Reservas</h1><p>Simula reservas de espacios, habitaciones o servicios con disponibilidad y confirmación.</p></section>
-<div class="app">
-  <div class="app-head"><strong>Sistema de Reservas</strong><span class="badge">LIVE DEMO</span></div>
-  <div class="body">
-    <div class="metrics">
-      <div class="metric"><small>Registros</small><strong id="metric1">3</strong></div>
-      <div class="metric"><small>Estado</small><strong>Activo</strong></div>
-      <div class="metric"><small>Interacción</small><strong>100%</strong></div>
-    </div>
-    <div class="controls"><input id="cliente" placeholder="Cliente"><select id="recurso"><option>Habitación 101</option><option>Habitación 204</option><option>Sala Ejecutiva</option><option>Auditorio</option></select><button id="add">Reservar</button></div>
-    <table><thead><tr><th>CLIENTE</th><th>RECURSO</th><th>ESTADO</th></tr></thead><tbody id="rows"><tr><td>Daniel Ruiz</td><td>Habitación 101</td><td>Confirmada</td></tr><tr><td>Sofía Lara</td><td>Sala Ejecutiva</td><td>Confirmada</td></tr><tr><td>Andrés M.</td><td>Auditorio</td><td>Pendiente</td></tr></tbody></table>
-  </div>
-</div>
-<p class="note">Demo educativa ejecutada completamente en el navegador con datos de ejemplo.</p>
-</div>
-<script>let c=3;document.getElementById('add').onclick=()=>{const n=document.getElementById('cliente').value.trim();if(!n)return;const r=document.getElementById('recurso').value;const tr=document.createElement('tr');tr.innerHTML=`<td>${n}</td><td>${r}</td><td>Confirmada</td>`;document.getElementById('rows').prepend(tr);document.getElementById('metric1').textContent=++c;document.getElementById('cliente').value=''}</script>
+
+<header class="header"><div class="logo">AURELIA <span>STAY</span></div><nav><span>Habitaciones</span><span>Experiencias</span><span>Mis reservas</span></nav></header><section class="hero"><small>RESERVAS PREMIUM</small><h1>Encuentra tu próxima estadía</h1><p>Una interfaz de reservas elegante, clara y totalmente responsive.</p></section><section class="search"><div><label>LLEGADA</label><input type="date" value="2026-08-20"></div><div><label>SALIDA</label><input type="date" value="2026-08-23"></div><div><label>HUÉSPEDES</label><select><option>2 huéspedes</option><option>3 huéspedes</option><option>4 huéspedes</option></select></div><button>Buscar</button></section><main class="rooms"><article class="room"><div class="photo"><span>Disponible</span></div><div class="room-body"><h3>Suite Marina</h3><p>Vista panorámica · King bed · Desayuno</p><div class="room-foot"><div class="price"><b>$124</b><small> / noche</small></div><button class="reserve" onclick="reserve(this)">Reservar</button></div></div></article><article class="room"><div class="photo" style="background:linear-gradient(135deg,#4c4134,#18283a)"><span>Última disponible</span></div><div class="room-body"><h3>Suite Executive</h3><p>Área de trabajo · King bed · Lounge</p><div class="room-foot"><div class="price"><b>$158</b><small> / noche</small></div><button class="reserve" onclick="reserve(this)">Reservar</button></div></div></article><article class="room"><div class="photo" style="background:linear-gradient(135deg,#324c49,#17283b)"><span>Disponible</span></div><div class="room-body"><h3>Garden Deluxe</h3><p>Terraza privada · Queen bed · Jardín</p><div class="room-foot"><div class="price"><b>$109</b><small> / noche</small></div><button class="reserve" onclick="reserve(this)">Reservar</button></div></div></article></main>
+<a class="devex" href="../../"><b>DEV<span>EX</span></b><span>← Volver</span></a>
+<script>function reserve(b){b.textContent='✓ Reservada';b.classList.add('done')}</script>
 </body></html>
