@@ -42,3 +42,92 @@
 .tech-icon.raspberry b{color:#ef5a79}
 .tech-icon.gps b{color:#4fb2ff}
 @media(max-width:650px){.tech-wall{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* DEVEX v6 — integrated visual brand */
+.brand-image{display:flex;align-items:center}
+.brand-image img{display:block;width:225px;max-width:44vw;height:auto;object-fit:contain}
+.brand-hero-media{
+  background:
+    radial-gradient(circle at 50% 45%,rgba(42,145,255,.28),transparent 42%),
+    radial-gradient(circle at 62% 60%,rgba(128,105,255,.16),transparent 35%),
+    linear-gradient(145deg,#06101c,#09172a);
+  display:grid;place-items:center;
+}
+.brand-hero-media .brand-symbol{
+  position:relative;width:min(82%,540px);height:auto;object-fit:contain;z-index:1;
+  filter:drop-shadow(0 28px 50px rgba(0,80,255,.32));
+}
+.brand-showcase{padding-top:45px}
+.brand-banner-card{
+  overflow:hidden;border:1px solid rgba(75,157,255,.22);border-radius:26px;
+  background:linear-gradient(145deg,#06101c,#0a1830);
+  box-shadow:0 28px 80px rgba(0,0,0,.28);
+}
+.brand-banner-card img{width:100%;display:block;aspect-ratio:16/9;object-fit:cover}
+.footer-logo img{width:155px;max-width:36vw;height:auto;display:block}
+@media(max-width:650px){
+  .brand-image img{width:155px;max-width:58vw}
+  .brand-hero-media .brand-symbol{width:90%}
+  .brand-banner-card img{aspect-ratio:auto}
+  .footer-logo img{width:135px}
+}
+
+/* DEVEX v7 — brand placement corrections */
+.brand-image{display:none}
+.brand-hero-media{background:unset;display:unset}
+.brand-showcase{
+  padding-top:70px;
+  padding-bottom:70px;
+}
+.brand-showcase-grid{
+  display:grid;
+  grid-template-columns:.72fr 1.28fr;
+  align-items:center;
+  gap:34px;
+  padding:28px;
+  border:1px solid rgba(72,153,255,.18);
+  border-radius:28px;
+  background:
+    radial-gradient(circle at 80% 40%,rgba(30,116,255,.12),transparent 38%),
+    linear-gradient(145deg,rgba(7,18,34,.9),rgba(7,14,27,.72));
+  overflow:hidden;
+}
+.brand-copy h2{
+  font-size:clamp(2rem,4vw,3.5rem);
+  line-height:1;
+  margin:12px 0 16px;
+}
+.brand-copy p{color:var(--muted);line-height:1.75}
+.brand-services{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.brand-services span{
+  padding:8px 10px;border-radius:8px;
+  border:1px solid rgba(58,166,255,.2);
+  background:rgba(27,99,194,.08);
+  color:#9edfff;font-size:.66rem;font-weight:800;letter-spacing:.08em
+}
+.brand-art{
+  position:relative;
+  min-height:330px;
+  display:grid;
+  place-items:center;
+}
+.brand-art:before{
+  content:"";position:absolute;inset:8% 5%;
+  background:radial-gradient(circle,rgba(34,126,255,.22),transparent 65%);
+  filter:blur(20px)
+}
+.brand-art img{
+  position:relative;
+  z-index:1;
+  display:block;
+  width:100%;
+  height:auto;
+  border-radius:18px;
+  mix-blend-mode:screen;
+}
+.footer-brand{font-size:1.3rem;letter-spacing:.04em}
+.footer-brand span{color:#35c9ff}
+@media(max-width:850px){
+  .brand-showcase-grid{grid-template-columns:1fr}
+  .brand-art{min-height:0}
+}
